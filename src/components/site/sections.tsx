@@ -5,7 +5,7 @@ import { apps, heroes, DEV_PAGE, type App } from "@/data/apps";
 import { cn } from "@/lib/utils";
 import { StickerFlood } from "@/components/ui/sticker-flood";
 import { Phone, type Layers } from "./phone";
-import { Hallmark, PlayBadge, PlayButton, Wordmark } from "./brand";
+import { PlayBadge, PlayButton, Wordmark } from "./brand";
 import { Sprite } from "./sprite";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -18,9 +18,8 @@ export function Nav() {
   return (
     <motion.header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4" initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}>
       <nav className={cn("flex w-full max-w-5xl items-center justify-between rounded-full border px-4 py-2.5 transition-all duration-500", solid ? "border-white/10 bg-[#0e0f12]/70 shadow-[0_10px_40px_-10px_rgba(0,0,0,.6)] backdrop-blur-2xl" : "border-transparent bg-transparent")}>
-        <a href="#top" className="flex items-center gap-2.5">
-          <Hallmark className="h-6 w-auto" />
-          <Wordmark className="text-[19px]" />
+        <a href="#top" className="flex items-center">
+          <Wordmark className="text-[21px]" />
         </a>
         <div className="hidden items-center gap-7 text-sm font-medium text-soft md:flex">
           <a href="#story" className="transition hover:text-ink">Story</a>
@@ -330,10 +329,9 @@ export function Maker() {
     <section id="maker" className="relative overflow-hidden py-32">
       <div className="mx-auto max-w-5xl px-6 text-center">
         <Reveal>
-          <Hallmark className="mx-auto h-14 w-auto" />
-          <h2 className="mt-8 text-5xl font-bold tracking-tight md:text-7xl">Made by <span className="serif italic font-medium text-brass">one person.</span></h2>
+          <h2 className="text-5xl font-bold tracking-tight md:text-7xl">Made by <span className="serif italic font-medium text-brass">one person.</span></h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-soft">
-            Not a studio of hundreds. One developer making the small things I wanted on my own phone, then sharing them. The hallmark goes on every app that's good enough to carry it.
+            Not a studio of hundreds. One developer making the small things I wanted on my own phone, then sharing them.
           </p>
         </Reveal>
       </div>

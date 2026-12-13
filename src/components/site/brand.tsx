@@ -1,20 +1,3 @@
-/** The hallmark: a clipped-corner cartouche with an engraved line and a drawn "1" + "D" (the maker's stamp). */
-export function Hallmark({ className = "", ink = "#C8A24A", cut = "#0E0F12" }: { className?: string; ink?: string; cut?: string }) {
-  const p = (x: number, y: number, w: number, h: number, c: number) => `M${x + c} ${y}H${x + w - c}L${x + w} ${y + c}V${y + h - c}L${x + w - c} ${y + h}H${x + c}L${x} ${y + h - c}V${y + c}Z`;
-  return (
-    <svg viewBox="0 0 344 180" className={className} aria-hidden="true">
-      <path d={p(0, 0, 344, 180, 40)} fill={ink} />
-      <path d={p(13.5, 13.5, 317, 153, 25)} fill="none" stroke={cut} strokeWidth="5" />
-      <g fill={cut}>
-        <path d="M137 50 L111 70 L111 85 L127 74 L127 54 Z" />
-        <rect x="127" y="50" width="16" height="80" />
-        <rect x="114" y="122" width="42" height="8" />
-        <text x="162" y="92" dominantBaseline="central" fontFamily="Fraunces, serif" fontWeight="700" fontSize="112">D</text>
-      </g>
-    </svg>
-  );
-}
-
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span className={`serif font-semibold tracking-[-0.03em] ${className}`}>
