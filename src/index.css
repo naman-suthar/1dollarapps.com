@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #F3EFE6;
+  --color-soft: #A7A296;
+  --color-mute: #6F6B63;
+  --color-graphite: #0E0F12;
+  --color-panel: #16171B;
+  --color-line: #26282E;
+  --color-brass: #C8A24A;
+  --color-brass-hi: #E6CF8B;
+  --color-brass-deep: #8A6A1F;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+}
+
+html { background: var(--color-graphite); color: var(--color-ink); scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); overflow-x: hidden; }
+::selection { background: var(--color-brass); color: #1a1508; }
+.serif { font-family: var(--font-serif); font-variation-settings: "opsz" 144, "SOFT" 40; }
+
+/* Material You-style shapes morph on the wallpaper */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
+@keyframes wave { 0%, 100% { transform: scaleY(.35) } 50% { transform: scaleY(1) } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes marquee-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes sprite { from { background-position-x: 0; } to { background-position-x: var(--end); } }
+@keyframes walk-across { 0% { transform: translateX(-20%) scaleX(1) } 49% { transform: translateX(110%) scaleX(1) } 50% { transform: translateX(110%) scaleX(-1) } 99% { transform: translateX(-20%) scaleX(-1) } 100% { transform: translateX(-20%) scaleX(1) } }
+@keyframes parade { from { transform: translateX(-10vw) } to { transform: translateX(110vw) } }
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+@keyframes shimmer { from { background-position: 200% 0 } to { background-position: -200% 0 } }
+
+.pixel { image-rendering: pixelated; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
