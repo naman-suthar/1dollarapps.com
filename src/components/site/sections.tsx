@@ -365,6 +365,7 @@ export function Footer() {
           <h3 className="text-4xl font-bold tracking-tight md:text-5xl">Make your Android <span className="serif italic font-medium text-brass">yours.</span></h3>
           <p className="mt-4 max-w-md text-soft">Every app is on Google Play. New ones arrive all the time.</p>
           <PlayBadge href={DEV_PAGE} className="mt-7 h-14" />
+          <p className="mt-6 text-sm text-soft">Questions or ideas? <a href="mailto:dev@1dollarapps.com" className="font-semibold text-ink underline decoration-brass/60 underline-offset-4 hover:decoration-brass">dev@1dollarapps.com</a></p>
         </div>
         <div className="grid grid-cols-2 gap-x-12 gap-y-2 text-sm text-soft">
           {heroes.map((h) => <a key={h.slug} href={h.play} target="_blank" rel="noreferrer" className="transition hover:text-ink">{h.name}</a>)}
@@ -375,7 +376,7 @@ export function Footer() {
         <span className="serif bg-gradient-to-b from-ink/90 to-ink/5 bg-clip-text text-[19vw] font-semibold tracking-[-0.05em] text-transparent">1 Dollar Apps</span>
       </motion.div>
       <div className="mx-auto flex max-w-6xl justify-between px-6 py-6 text-xs text-mute">
-        <span>© {new Date().getFullYear()} 1 Dollar Apps</span>
+        <span>© {new Date().getFullYear()} 1 Dollar Apps · <a href="mailto:dev@1dollarapps.com" className="transition hover:text-ink">dev@1dollarapps.com</a></span>
         <span>Android is a trademark of Google LLC.</span>
       </div>
     </footer>
