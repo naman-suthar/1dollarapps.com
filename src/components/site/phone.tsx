@@ -6,6 +6,8 @@ import { Sprite } from "./sprite";
 
 /** Which hero-app effects are switched on: each one is an illustration of what that app does to a phone. */
 export type Layers = { island?: boolean; wallpaper?: boolean; dock?: boolean; pet?: boolean; ring?: boolean };
+/** The app that was just added: its part of the screen gets a spotlight and a label. */
+export type Focus = { layer: keyof Layers; name: string; icon: string; color: string };
 
 /** Material You-style "cookie" shape (n soft lobes), as an SVG path in a 100x100 box. */
 function cookie(n: number, depth = 0.12) {
@@ -122,7 +124,43 @@ function Pet({ on }: { on?: boolean }) {
   );
 }
 
-export function Phone({ layers = {}, className, home = true }: { layers?: Layers; className?: string; home?: boolean }) {
+/* Where each effect sits on the 282 x 611 screen, and where its label goes. */
+const SPOT: Record<keyof Layers, { l: number; t: number; w: number; h: number; r: number; label: "below" | "above" | "center" }> = {
+  island: { l: 32, t: 4, w: 218, h: 50, r: 25, label: "below" },
+  ring: { l: 119, t: 0, w: 44, h: 40, r: 20, label: "below" },
+  pet: { l: 6, t: 440, w: 270, h: 70, r: 18, label: "above" },
+  dock: { l: 7, t: 510, w: 268, h: 60, r: 26, label: "above" },
+  wallpaper: { l: 0, t: 0, w: 282, h: 611, r: 40, label: "center" },
+};
+
+function Spotlight({ focus }: { focus: Focus }) {
+  const s = SPOT[focus.layer];
+  const whole = s.label === "center";
+  const tag = (
+    <motion.div initial={{ opacity: 0, y: s.label === "above" ? 6 : -6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.4 }}
+      className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white py-1 pr-2.5 pl-1 text-[10px] font-bold text-[#0D0E11] shadow-lg">
+      <img src={focus.icon} alt="" className="size-4 rounded-[28%]" />
+      <span style={{ color: focus.color }}>New</span> {focus.name}
+    </motion.div>
+  );
+  return (
+    <motion.div key={focus.layer} className="pointer-events-none absolute inset-0 z-40" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
+      {/* dims everything except the new part */}
+      {!whole && (
+        <motion.svg className="absolute inset-0" width={282} height={611} viewBox="0 0 282 611"
+          initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0.8] }} transition={{ duration: 2, times: [0, 0.25, 1] }}>
+          <path fillRule="evenodd" fill="rgba(0,0,0,.55)"
+            d={`M0 0H282V611H0Z M${s.l + s.r} ${s.t}H${s.l + s.w - s.r}A${s.r} ${s.r} 0 0 1 ${s.l + s.w} ${s.t + s.r}V${s.t + s.h - s.r}A${s.r} ${s.r} 0 0 1 ${s.l + s.w - s.r} ${s.t + s.h}H${s.l + s.r}A${s.r} ${s.r} 0 0 1 ${s.l} ${s.t + s.h - s.r}V${s.t + s.r}A${s.r} ${s.r} 0 0 1 ${s.l + s.r} ${s.t}Z`} />
+        </motion.svg>
+      )}
+      <motion.div className="absolute" style={{ left: s.l, top: s.t, width: s.w, height: s.h, borderRadius: s.r, boxShadow: `inset 0 0 0 ${whole ? 3 : 2}px ${focus.color}` }}
+        initial={{ scale: 1.15, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 220, damping: 18 }} />
+      <div className="absolute flex justify-center" style={{ left: 0, width: 282, top: s.label === "below" ? s.t + s.h + 8 : s.label === "above" ? s.t - 30 : 280 }}>{tag}</div>
+    </motion.div>
+  );
+}
+
+export function Phone({ layers = {}, focus, className, home = true }: { layers?: Layers; focus?: Focus; className?: string; home?: boolean }) {
   const now = new Date();
   const time = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   const date = now.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
@@ -144,7 +182,7 @@ export function Phone({ layers = {}, className, home = true }: { layers?: Layers
         <Ring on={layers.ring} />
         {home && (
           <div className={cn("absolute inset-0 z-10 px-5 pt-14", dark ? "text-white" : "text-[#1b1530]")}>
-            <div className="serif text-[56px] leading-[.9] font-semibold tracking-tight">{time.replace(":", "\n").split("\n").map((t, i) => <div key={i}>{t}</div>)}</div>
+            <div className="text-[56px] leading-[.9] font-bold tracking-[-0.04em]">{time.replace(":", "\n").split("\n").map((t, i) => <div key={i}>{t}</div>)}</div>
             <div className="mt-2 text-[12px] font-semibold opacity-75">{date}</div>
             <div className="mt-6 grid grid-cols-4 gap-x-3 gap-y-3.5">
               {grid.map((a) => (
@@ -167,6 +205,7 @@ export function Phone({ layers = {}, className, home = true }: { layers?: Layers
           )}
         </AnimatePresence>
         <div className={cn("absolute bottom-3 left-1/2 z-30 h-[4px] w-24 -translate-x-1/2 rounded-full", dark ? "bg-white/70" : "bg-[#1b1530]/60")} />
+        <AnimatePresence>{focus && <Spotlight key={focus.layer} focus={focus} />}</AnimatePresence>
       </div>
     </div>
   );

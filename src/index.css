@@ -1,23 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #F3EFE6;
-  --color-soft: #A7A296;
-  --color-mute: #6F6B63;
-  --color-graphite: #0E0F12;
-  --color-panel: #16171B;
-  --color-line: #26282E;
-  --color-brass: #C8A24A;
-  --color-brass-hi: #E6CF8B;
-  --color-brass-deep: #8A6A1F;
+  --color-ink: #F2F3F5;
+  --color-soft: #A3A6AD;
+  --color-mute: #6C6F76;
+  --color-graphite: #0D0E11;
+  --color-panel: #15161A;
+  --color-line: #24262C;
+  --color-accent: #3DDC84;
+  --color-accent-hi: #7BEAAE;
+  --color-accent-ink: #052814;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Fraunces", ui-serif, Georgia, serif;
 }
 
 html { background: var(--color-graphite); color: var(--color-ink); scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
 body { font-family: var(--font-sans); overflow-x: hidden; }
-::selection { background: var(--color-brass); color: #1a1508; }
-.serif { font-family: var(--font-serif); font-variation-settings: "opsz" 144, "SOFT" 40; }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
 
 /* Material You-style shapes morph on the wallpaper */
 @keyframes spin-slow { to { transform: rotate(360deg); } }

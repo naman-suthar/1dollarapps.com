@@ -17,7 +17,7 @@ export function Nav() {
   useMotionValueEvent(scrollY, "change", (v) => setSolid(v > 40));
   return (
     <motion.header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4" initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}>
-      <nav className={cn("flex w-full max-w-5xl items-center justify-between rounded-full border px-4 py-2.5 transition-all duration-500", solid ? "border-white/10 bg-[#0e0f12]/70 shadow-[0_10px_40px_-10px_rgba(0,0,0,.6)] backdrop-blur-2xl" : "border-transparent bg-transparent")}>
+      <nav className={cn("flex w-full max-w-5xl items-center justify-between rounded-full border px-4 py-2.5 transition-all duration-500", solid ? "border-line bg-panel" : "border-transparent bg-transparent")}>
         <a href="#top" className="flex items-center">
           <Wordmark className="text-[21px]" />
         </a>
@@ -27,7 +27,7 @@ export function Nav() {
           <a href="#why" className="transition hover:text-ink">Why a dollar</a>
           <a href="#maker" className="transition hover:text-ink">Maker</a>
         </div>
-        <a href={DEV_PAGE} target="_blank" rel="noreferrer" className="rounded-full bg-ink px-4 py-2 text-sm font-bold text-graphite transition hover:bg-brass-hi">All apps on Play</a>
+        <a href={DEV_PAGE} target="_blank" rel="noreferrer" className="rounded-full bg-ink px-4 py-2 text-sm font-bold text-graphite transition hover:bg-accent-hi">All apps on Play</a>
       </nav>
     </motion.header>
   );
@@ -65,7 +65,6 @@ export function Hero() {
   const my = useMotionValue(0.3);
   const sx = useSpring(mx, { stiffness: 60, damping: 20 });
   const sy = useSpring(my, { stiffness: 60, damping: 20 });
-  const spot = useTransform([sx, sy] as MotionValue[], ([x, y]: number[]) => `radial-gradient(520px circle at ${x * 100}% ${y * 100}%, rgba(200,162,74,.16), transparent 60%)`);
   const onMove = (e: MouseEvent) => {
     const r = ref.current!.getBoundingClientRect();
     mx.set((e.clientX - r.left) / r.width);
@@ -78,7 +77,7 @@ export function Hero() {
   const y = useTransform(scrollYProgress, [0, 0.45], [0, -40]);
   const orbit = useMemo(() => apps.slice(5).map((a, i) => {
     const t = i / (apps.length - 5);
-    return { a, left: 4 + ((i * 37) % 92), top: 12 + ((i * 53) % 70), size: 40 + ((i * 17) % 34), depth: 0.3 + ((i * 29) % 70) / 100, delay: t * 4 };
+    return { a, left: i % 2 ? 2 + ((i * 37) % 13) : 85 + ((i * 37) % 11), top: 12 + ((i * 53) % 70), size: 40 + ((i * 17) % 34), depth: 0.3 + ((i * 29) % 70) / 100, delay: t * 4 };
   }), []);
   const px = useTransform(sx, [0, 1], [18, -18]);
   const py = useTransform(sy, [0, 1], [14, -14]);
@@ -86,29 +85,28 @@ export function Hero() {
   return (
     <section id="top" ref={ref} onMouseMove={onMove} className="relative min-h-[200vh] overflow-clip">
       <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.07)_1px,transparent_1.2px)] [background-size:26px_26px] [mask-image:radial-gradient(ellipse_80%_60%_at_50%_30%,#000_30%,transparent_80%)]" />
-      <motion.div className="pointer-events-none absolute inset-0" style={{ background: spot }} />
       {/* every other app drifts in the background, at its own depth */}
       <motion.div className="pointer-events-none absolute inset-x-0 top-0 h-screen" style={{ x: px, y: py }}>
         {orbit.map(({ a, left, top, size, depth, delay }) => (
           <motion.img key={a.slug} src={a.icon} alt="" className={cn("absolute rounded-[26%] shadow-2xl", depth < 0.65 && "hidden md:block")}
             style={{ left: `${left}%`, top: `${top}%`, width: size, filter: `blur(${(1 - depth) * 3.5}px)`, animation: `float ${5 + depth * 4}s ease-in-out ${delay}s infinite` }}
-            initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 0.18 + depth * 0.5 }} transition={{ delay: 0.8 + delay * 0.2, type: "spring", stiffness: 90, damping: 14 }} />
+            initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 0.12 + depth * 0.35 }} transition={{ delay: 0.8 + delay * 0.2, type: "spring", stiffness: 90, damping: 14 }} />
         ))}
       </motion.div>
       <div className="relative z-10 flex flex-col items-center px-5 pt-36 text-center md:pt-44">
-        <motion.div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[.04] px-4 py-1.5 text-xs font-semibold tracking-wide text-soft backdrop-blur" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.8, ease: EASE }}>
-          <span className="size-1.5 rounded-full bg-[#3DDC84] shadow-[0_0_10px_#3DDC84]" /> Made for Android · {apps.length} apps on Google Play
+        <motion.div className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-panel px-4 py-1.5 text-xs font-semibold tracking-wide text-soft" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.8, ease: EASE }}>
+          <span className="size-1.5 rounded-full bg-accent" /> Made for Android · {apps.length} apps on Google Play
         </motion.div>
         <h1 className="text-[clamp(3rem,9vw,8.5rem)] leading-[0.92] font-bold tracking-[-0.045em]">
           <SplitText text="Make your Android" delay={0.25} />
           <br />
-          <span className="serif italic font-medium text-brass"><SplitText text="yours." delay={0.9} /></span>
+          <span className="text-accent"><SplitText text="yours." delay={0.9} /></span>
         </h1>
         <motion.p className="mt-7 max-w-xl text-lg leading-relaxed text-soft md:text-xl" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, duration: 0.9, ease: EASE }}>
           Small, carefully made apps that change how your phone looks and works. Islands, live wallpapers, docks, launchers, even a pixel pet. Made by one person.
         </motion.p>
         <motion.div className="mt-9 flex flex-wrap items-center justify-center gap-3" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5, duration: 0.9, ease: EASE }}>
-          <a href="#story" className="rounded-full bg-brass px-6 py-3.5 text-sm font-bold text-[#1a1508] shadow-[0_10px_40px_-8px_rgba(200,162,74,.6)] transition hover:bg-brass-hi">See what they do</a>
+          <a href="#story" className="rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-accent-ink transition hover:bg-accent-hi">See what they do</a>
           <PlayButton href={DEV_PAGE} />
         </motion.div>
       </div>
@@ -146,10 +144,10 @@ export function Story() {
   return (
     <section id="story" ref={ref} style={{ height: `${steps * 90 + 40}vh` }} className="relative">
       <div className="sticky top-0 flex h-screen items-center overflow-hidden pt-14 md:pt-0">
-        <div className="pointer-events-none absolute inset-0 transition-colors duration-1000" style={{ background: current ? `radial-gradient(60% 60% at 70% 50%, ${current.color}22, transparent 70%)` : "transparent" }} />
+        <div className="pointer-events-none absolute inset-0 transition-colors duration-1000" style={{ background: current ? `radial-gradient(60% 60% at 70% 50%, ${current.color}14, transparent 70%)` : "transparent" }} />
         <div className="mx-auto grid w-full max-w-6xl items-center gap-4 px-6 md:grid-cols-[1fr_auto] md:gap-10">
           <div className="relative">
-            <div className="mb-6 hidden text-xs font-bold tracking-[.25em] text-brass uppercase md:block">One phone · {heroes.length} apps</div>
+            <div className="mb-6 hidden text-xs font-bold tracking-[.25em] text-accent uppercase md:block">One phone · {heroes.length} apps</div>
             <div className="relative min-h-[210px] md:min-h-[340px]">
               {[null, ...heroes].map((h, i) => (
                 <motion.div key={h?.slug ?? "stock"} className="absolute inset-0" initial={false}
@@ -169,23 +167,32 @@ export function Story() {
                     </>
                   ) : (
                     <>
-                      <h2 className="text-3xl font-bold tracking-tight md:text-6xl">This is a phone.<br /><span className="serif italic font-medium text-soft">Let's make it yours.</span></h2>
+                      <h2 className="text-3xl font-bold tracking-tight md:text-6xl">This is a phone.<br /><span className="text-soft">Let's make it yours.</span></h2>
                       <p className="mt-3 max-w-md text-base leading-relaxed text-soft md:mt-6 md:text-xl">Keep scrolling. Each app changes one thing, and they all work together.</p>
                     </>
                   )}
                 </motion.div>
               ))}
             </div>
-            <div className="mt-4 flex gap-2 md:mt-8">
-              {[null, ...heroes].map((_, i) => <span key={i} className={cn("h-1.5 rounded-full transition-all duration-500", i === active ? "w-10 bg-brass" : i < active ? "w-4 bg-brass/50" : "w-4 bg-white/15")} />)}
+            <div className="mt-5 flex items-center gap-3 md:mt-10">
+              {heroes.map((h, i) => {
+                const state = i + 1 === active ? "new" : i + 1 < active ? "on" : "off";
+                return (
+                  <motion.span key={h.slug} title={h.name} animate={{ scale: state === "new" ? 1.12 : 1, opacity: state === "off" ? 0.25 : 1 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                    className="relative block size-9 rounded-[24%] md:size-10" style={{ boxShadow: state === "new" ? `0 0 0 2px #0D0E11, 0 0 0 4px ${h.color}` : undefined }}>
+                    <img src={h.icon} alt="" className={cn("size-full rounded-[24%]", state === "off" && "grayscale")} />
+                  </motion.span>
+                );
+              })}
             </div>
           </div>
           <div className="relative flex justify-center">
-            <div className="absolute -inset-10 rounded-full blur-3xl transition-colors duration-1000" style={{ background: current ? `${current.color}30` : "transparent" }} />
-            <div className="h-[430px] md:h-auto"><Phone layers={layers} className="relative origin-top scale-[.66] md:scale-100" /></div>
+            <div className="h-[430px] md:h-auto">
+              <Phone layers={layers} focus={current && LAYER[current.slug] ? { layer: LAYER[current.slug], name: current.name, icon: current.icon, color: current.color } : undefined} className="relative origin-top scale-[.66] md:scale-100" />
+            </div>
           </div>
         </div>
-        <motion.div className="absolute bottom-0 left-0 h-[2px] bg-brass" style={{ width: bar }} />
+        <motion.div className="absolute bottom-0 left-0 h-[2px] bg-accent" style={{ width: bar }} />
       </div>
     </section>
   );
@@ -197,7 +204,7 @@ export function IconMarquee() {
   const Row = ({ reverse = false }: { reverse?: boolean }) => (
     <div className="flex w-max gap-5" style={{ animation: `${reverse ? "marquee-rev" : "marquee"} ${apps.length * 2.4}s linear infinite` }}>
       {row.map((a, i) => (
-        <a key={i} href={a.play} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-2xl border border-white/[.07] bg-white/[.03] py-2.5 pr-5 pl-2.5 transition hover:border-brass/40 hover:bg-white/[.06]">
+        <a key={i} href={a.play} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-2xl border border-line bg-panel py-2.5 pr-5 pl-2.5 transition hover:border-white/25">
           <img src={a.icon} alt="" className="size-11 rounded-[24%]" loading="lazy" />
           <span className="text-sm font-semibold whitespace-nowrap text-ink/85 group-hover:text-ink">{a.name}</span>
         </a>
@@ -208,8 +215,6 @@ export function IconMarquee() {
     <section className="relative space-y-5 overflow-hidden py-24 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
       <Row />
       <Row reverse />
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-40 backdrop-blur-[3px] [mask-image:linear-gradient(90deg,#000,transparent)]" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-40 backdrop-blur-[3px] [mask-image:linear-gradient(270deg,#000,transparent)]" />
     </section>
   );
 }
@@ -236,7 +241,7 @@ function AppCard({ a, big = false }: { a: App; big?: boolean }) {
       <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: `radial-gradient(420px circle at var(--x,50%) var(--y,50%), ${a.color}26, transparent 55%)` }} />
       <div className="relative flex items-start justify-between">
         <img src={a.icon} alt="" className={cn("rounded-[24%] shadow-xl transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3", big ? "size-20" : "size-14")} loading="lazy" />
-        <ArrowUpRight className="size-5 text-mute transition group-hover:text-brass group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <ArrowUpRight className="size-5 text-mute transition group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </div>
       <h3 className={cn("relative mt-5 font-bold tracking-tight", big ? "text-2xl" : "text-lg")}>{a.name}</h3>
       {a.tagline && <div className="relative text-sm font-medium" style={{ color: a.color }}>{a.tagline}</div>}
@@ -252,8 +257,8 @@ export function Collection() {
   return (
     <section id="apps" className="mx-auto max-w-6xl px-6 py-28">
       <Reveal>
-        <div className="text-xs font-bold tracking-[.25em] text-brass uppercase">The collection</div>
-        <h2 className="mt-4 text-5xl font-bold tracking-tight md:text-7xl">{apps.length} apps, <span className="serif italic font-medium text-soft">and counting.</span></h2>
+        <div className="text-xs font-bold tracking-[.25em] text-accent uppercase">The collection</div>
+        <h2 className="mt-4 text-5xl font-bold tracking-tight md:text-7xl">{apps.length} apps, <span className="text-soft">and counting.</span></h2>
       </Reveal>
       <div className="mt-10 flex flex-wrap gap-2">
         {cats.map((c) => (
@@ -275,8 +280,8 @@ export function Flood() {
   return (
     <section className="relative bg-[#121317]">
       <div className="pointer-events-none absolute inset-x-0 top-[20svh] z-0 flex flex-col items-center px-6 text-center">
-        <div className="text-xs font-bold tracking-[.25em] text-brass uppercase">Go on, play with them</div>
-        <h2 className="mt-4 text-[clamp(2.6rem,7.5vw,7rem)] leading-[.92] font-bold tracking-[-0.04em]">Every app,<br /><span className="serif italic font-medium text-soft">made to be yours.</span></h2>
+        <div className="text-xs font-bold tracking-[.25em] text-accent uppercase">Go on, play with them</div>
+        <h2 className="mt-4 text-[clamp(2.6rem,7.5vw,7rem)] leading-[.92] font-bold tracking-[-0.04em]">Every app,<br /><span className="text-soft">made to be yours.</span></h2>
         <p className="mt-6 text-soft">Move through them. Press and hold to pour.</p>
       </div>
       <StickerFlood images={apps.map((a) => a.icon)} fill={0.32} size={0.075} className="relative z-10" />
@@ -297,7 +302,7 @@ export function Manifesto() {
   const words = text.split(" ");
   return (
     <section id="why" className="mx-auto max-w-5xl px-6 py-36">
-      <div className="text-xs font-bold tracking-[.25em] text-brass uppercase">Why a dollar</div>
+      <div className="text-xs font-bold tracking-[.25em] text-accent uppercase">Why a dollar</div>
       <div ref={ref} className="mt-8 text-[clamp(1.8rem,4.2vw,3.6rem)] leading-[1.15] font-semibold tracking-tight">
         {words.map((w, i) => <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>{w}</Word>)}
       </div>
@@ -309,8 +314,8 @@ export function Manifesto() {
         ].map(([t, d], i) => (
           <Reveal key={t} delay={i * 0.1}>
             <div className="h-full rounded-[28px] border border-white/[.08] bg-panel p-7">
-              <div className="serif text-5xl text-brass">0{i + 1}</div>
-              <h3 className="mt-6 text-xl font-bold">{t}</h3>
+              <div className="text-sm font-bold tracking-[.2em] text-accent">0{i + 1}</div>
+              <h3 className="mt-4 text-xl font-bold">{t}</h3>
               <p className="mt-2 leading-relaxed text-soft">{d}</p>
             </div>
           </Reveal>
@@ -329,7 +334,7 @@ export function Maker() {
     <section id="maker" className="relative overflow-hidden py-32">
       <div className="mx-auto max-w-5xl px-6 text-center">
         <Reveal>
-          <h2 className="text-5xl font-bold tracking-tight md:text-7xl">Made by <span className="serif italic font-medium text-brass">one person.</span></h2>
+          <h2 className="text-5xl font-bold tracking-tight md:text-7xl">Made by <span className="text-accent">one person.</span></h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-soft">
             Not a studio of hundreds. One developer making the small things I wanted on my own phone, then sharing them.
           </p>
@@ -345,7 +350,7 @@ export function Maker() {
       </div>
       {pixelots && (
         <p className="mt-6 text-center text-sm text-soft">
-          These are the <a href={pixelots.play} target="_blank" rel="noreferrer" className="font-semibold text-ink underline decoration-brass/60 underline-offset-4 hover:decoration-brass">Pixelots</a>. They live on your screen too.
+          These are the <a href={pixelots.play} target="_blank" rel="noreferrer" className="font-semibold text-ink underline decoration-accent/60 underline-offset-4 hover:decoration-accent">Pixelots</a>. They live on your screen too.
         </p>
       )}
     </section>
@@ -362,10 +367,10 @@ export function Footer() {
     <footer ref={ref} className="relative overflow-hidden border-t border-white/[.06] pt-24">
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <h3 className="text-4xl font-bold tracking-tight md:text-5xl">Make your Android <span className="serif italic font-medium text-brass">yours.</span></h3>
+          <h3 className="text-4xl font-bold tracking-tight md:text-5xl">Make your Android <span className="text-accent">yours.</span></h3>
           <p className="mt-4 max-w-md text-soft">Every app is on Google Play. New ones arrive all the time.</p>
           <PlayBadge href={DEV_PAGE} className="mt-7 h-14" />
-          <p className="mt-6 text-sm text-soft">Questions or ideas? <a href="mailto:dev@1dollarapps.com" className="font-semibold text-ink underline decoration-brass/60 underline-offset-4 hover:decoration-brass">dev@1dollarapps.com</a></p>
+          <p className="mt-6 text-sm text-soft">Questions or ideas? <a href="mailto:dev@1dollarapps.com" className="font-semibold text-ink underline decoration-accent/60 underline-offset-4 hover:decoration-accent">dev@1dollarapps.com</a></p>
         </div>
         <div className="grid grid-cols-2 gap-x-12 gap-y-2 text-sm text-soft">
           {heroes.map((h) => <a key={h.slug} href={h.play} target="_blank" rel="noreferrer" className="transition hover:text-ink">{h.name}</a>)}
@@ -373,7 +378,7 @@ export function Footer() {
         </div>
       </div>
       <motion.div style={{ y, opacity }} className="pointer-events-none mt-16 select-none text-center leading-[.8]">
-        <span className="serif bg-gradient-to-b from-ink/90 to-ink/5 bg-clip-text text-[19vw] font-semibold tracking-[-0.05em] text-transparent">1 Dollar Apps</span>
+        <span className="bg-gradient-to-b from-ink/25 to-ink/0 bg-clip-text text-[17vw] font-extrabold tracking-[-0.05em] text-transparent">1 Dollar Apps</span>
       </motion.div>
       <div className="mx-auto flex max-w-6xl justify-between px-6 py-6 text-xs text-mute">
         <span>© {new Date().getFullYear()} 1 Dollar Apps · <a href="mailto:dev@1dollarapps.com" className="transition hover:text-ink">dev@1dollarapps.com</a></span>
@@ -392,10 +397,10 @@ export function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: n
   );
 }
 
-/** A thin brass progress line at the very top of the page. */
+/** A thin accent progress line at the very top of the page. */
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   useEffect(() => undefined, []);
-  return <motion.div className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-brass" style={{ scaleX }} />;
+  return <motion.div className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-accent" style={{ scaleX }} />;
 }
