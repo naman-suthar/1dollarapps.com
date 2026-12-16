@@ -16,8 +16,8 @@ export function Nav() {
   const [solid, setSolid] = useState(false);
   useMotionValueEvent(scrollY, "change", (v) => setSolid(v > 40));
   return (
-    <motion.header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4" initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}>
-      <nav className={cn("flex w-full max-w-5xl items-center justify-between rounded-full border px-4 py-2.5 transition-all duration-500", solid ? "border-line bg-panel" : "border-transparent bg-transparent")}>
+    <motion.header className={cn("fixed inset-x-0 top-0 z-50 flex justify-center border-b px-6 transition-colors duration-500", solid ? "border-line bg-graphite" : "border-transparent bg-transparent")} initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}>
+      <nav className="flex w-full max-w-6xl items-center justify-between py-3.5">
         <a href="#top" className="flex items-center">
           <Wordmark className="text-[21px]" />
         </a>
@@ -94,8 +94,8 @@ export function Hero() {
         ))}
       </motion.div>
       <div className="relative z-10 flex flex-col items-center px-5 pt-36 text-center md:pt-44">
-        <motion.div className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-panel px-4 py-1.5 text-xs font-semibold tracking-wide text-soft" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.8, ease: EASE }}>
-          <span className="size-1.5 rounded-full bg-accent" /> Made for Android · {apps.length} apps on Google Play
+        <motion.div className="mb-6 text-sm font-semibold text-soft" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.8, ease: EASE }}>
+          Made for Android · <span className="text-ink">{apps.length} apps</span> on Google Play
         </motion.div>
         <h1 className="text-[clamp(3rem,9vw,8.5rem)] leading-[0.92] font-bold tracking-[-0.045em]">
           <SplitText text="Make your Android" delay={0.25} />
