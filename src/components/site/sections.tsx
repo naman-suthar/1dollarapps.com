@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode }
 import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { apps, heroes, DEV_PAGE, type App } from "@/data/apps";
+import { privacyUrl } from "@/data/privacy";
 import { cn } from "@/lib/utils";
 import { StickerFlood } from "@/components/ui/sticker-flood";
 import { Phone, type Layers } from "./phone";
@@ -221,7 +222,8 @@ export function IconMarquee() {
 
 /* ------------------------------------------------------------------ app cards: spotlight + 3D tilt */
 function AppCard({ a, big = false }: { a: App; big?: boolean }) {
-  const ref = useRef<HTMLAnchorElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
+  const privacy = privacyUrl(a.slug);
   const rx = useSpring(0, { stiffness: 200, damping: 18 });
   const ry = useSpring(0, { stiffness: 200, damping: 18 });
   const onMove = (e: MouseEvent) => {
@@ -234,7 +236,7 @@ function AppCard({ a, big = false }: { a: App; big?: boolean }) {
     ry.set((x - 0.5) * 10);
   };
   return (
-    <motion.a ref={ref} href={a.play} target="_blank" rel="noreferrer" onMouseMove={onMove} onMouseLeave={() => { rx.set(0); ry.set(0); }}
+    <motion.div ref={ref} onMouseMove={onMove} onMouseLeave={() => { rx.set(0); ry.set(0); }}
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
       initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.7, ease: EASE }}
       className={cn("group relative flex flex-col overflow-hidden rounded-[28px] border border-white/[.08] bg-panel p-6 transition-colors hover:border-white/20", big && "md:col-span-2 md:row-span-1")}>
@@ -243,10 +245,18 @@ function AppCard({ a, big = false }: { a: App; big?: boolean }) {
         <img src={a.icon} alt="" className={cn("rounded-[24%] shadow-xl transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3", big ? "size-20" : "size-14")} loading="lazy" />
         <ArrowUpRight className="size-5 text-mute transition group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </div>
-      <h3 className={cn("relative mt-5 font-bold tracking-tight", big ? "text-2xl" : "text-lg")}>{a.name}</h3>
+      <h3 className={cn("relative mt-5 font-bold tracking-tight", big ? "text-2xl" : "text-lg")}>
+        {/* the whole card opens the app on Play; the privacy link sits above that */}
+        <a href={a.play} target="_blank" rel="noreferrer" className="after:absolute after:inset-0 after:content-['']">{a.name}</a>
+      </h3>
       {a.tagline && <div className="relative text-sm font-medium" style={{ color: a.color }}>{a.tagline}</div>}
       <p className="relative mt-2 text-sm leading-relaxed text-soft">{a.description}</p>
-    </motion.a>
+      {privacy && (
+        <a href={privacy} target={privacy.startsWith("/") ? undefined : "_blank"} rel="noreferrer" className="relative z-10 mt-auto self-start pt-4 text-xs font-semibold text-mute underline-offset-4 transition hover:text-ink hover:underline">
+          Privacy Policy
+        </a>
+      )}
+    </motion.div>
   );
 }
 
@@ -382,7 +392,7 @@ export function Footer() {
       </motion.div>
       <div className="mx-auto flex max-w-6xl justify-between px-6 py-6 text-xs text-mute">
         <span>© {new Date().getFullYear()} 1 Dollar Apps · <a href="mailto:dev@1dollarapps.com" className="transition hover:text-ink">dev@1dollarapps.com</a></span>
-        <span>Android is a trademark of Google LLC.</span>
+        <span><a href="/privacy/" className="transition hover:text-ink">Privacy policies</a> · Android is a trademark of Google LLC.</span>
       </div>
     </footer>
   );
