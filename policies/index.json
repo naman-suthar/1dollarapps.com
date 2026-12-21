@@ -35,6 +35,11 @@
     "name": "CandyBar"
   },
   {
+    "route": "desk-clock",
+    "app": "deskclock",
+    "name": "Desk Clock"
+  },
+  {
     "route": "malistic",
     "app": null,
     "name": "Malistic Mini Launcher",
