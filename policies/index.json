@@ -12,6 +12,9 @@
   {
     "route": "malistic",
     "app": null,
-    "name": "Malistic Mini Launcher"
+    "name": "Malistic Mini Launcher",
+    "icon": "/icons/malistic.webp",
+    "color": "#E21A23",
+    "tagline": "Minimal home screen launcher"
   }
 ]
