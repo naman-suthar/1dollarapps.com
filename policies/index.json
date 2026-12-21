@@ -40,6 +40,11 @@
     "name": "Desk Clock"
   },
   {
+    "route": "dockbar",
+    "app": "dockbar",
+    "name": "DockBar"
+  },
+  {
     "route": "malistic",
     "app": null,
     "name": "Malistic Mini Launcher",
