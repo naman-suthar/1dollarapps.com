@@ -50,6 +50,11 @@
     "name": "Energy Ring Pro"
   },
   {
+    "route": "flikk",
+    "app": "controller",
+    "name": "Flikk"
+  },
+  {
     "route": "malistic",
     "app": null,
     "name": "Malistic Mini Launcher",
