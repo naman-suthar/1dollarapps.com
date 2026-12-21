@@ -45,6 +45,11 @@
     "name": "DockBar"
   },
   {
+    "route": "energy-ring",
+    "app": "newring",
+    "name": "Energy Ring Pro"
+  },
+  {
     "route": "malistic",
     "app": null,
     "name": "Malistic Mini Launcher",
