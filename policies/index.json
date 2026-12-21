@@ -25,6 +25,11 @@
     "name": "Banana Launcher"
   },
   {
+    "route": "calcipad",
+    "app": "calcipad",
+    "name": "CalciPad"
+  },
+  {
     "route": "malistic",
     "app": null,
     "name": "Malistic Mini Launcher",
