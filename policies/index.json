@@ -15,6 +15,11 @@
     "name": "AppNDisk"
   },
   {
+    "route": "assistivetouch-pro",
+    "app": "assistivetouchpro",
+    "name": "AssistiveTouch Pro"
+  },
+  {
     "route": "malistic",
     "app": null,
     "name": "Malistic Mini Launcher",
