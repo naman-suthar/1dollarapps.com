@@ -30,6 +30,11 @@
     "name": "CalciPad"
   },
   {
+    "route": "candybar",
+    "app": "candybar",
+    "name": "CandyBar"
+  },
+  {
     "route": "malistic",
     "app": null,
     "name": "Malistic Mini Launcher",
