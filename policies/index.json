@@ -55,6 +55,11 @@
     "name": "Flikk"
   },
   {
+    "route": "holey",
+    "app": "assistivecamerapunchhole",
+    "name": "Holey Controls"
+  },
+  {
     "route": "malistic",
     "app": null,
     "name": "Malistic Mini Launcher",
