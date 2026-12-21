@@ -1,3 +1,12 @@
 [
-  { "route": "malistic", "app": null, "name": "Malistic Mini Launcher" }
+  {
+    "route": "anymo",
+    "app": "anymo",
+    "name": "Anymo: Anonymous Nearby Chat"
+  },
+  {
+    "route": "malistic",
+    "app": null,
+    "name": "Malistic Mini Launcher"
+  }
 ]
