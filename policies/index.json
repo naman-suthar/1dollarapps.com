@@ -20,6 +20,11 @@
     "name": "AssistiveTouch Pro"
   },
   {
+    "route": "banana-launcher",
+    "app": "bananalauncher",
+    "name": "Banana Launcher"
+  },
+  {
     "route": "malistic",
     "app": null,
     "name": "Malistic Mini Launcher",
