@@ -5,6 +5,11 @@
     "name": "Anymo: Anonymous Nearby Chat"
   },
   {
+    "route": "anything-launcher",
+    "app": "anythinglauncher",
+    "name": "AnyThing Launcher OS"
+  },
+  {
     "route": "malistic",
     "app": null,
     "name": "Malistic Mini Launcher"
