@@ -21,5 +21,10 @@
     "icon": "/icons/malistic.webp",
     "color": "#E21A23",
     "tagline": "Minimal home screen launcher"
+  },
+  {
+    "route": "material-launcher",
+    "app": "materiallauncher",
+    "name": "Material Launcher"
   }
 ]

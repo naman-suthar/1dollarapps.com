@@ -76,7 +76,7 @@ const info = (p) => {
   const a = p.app ? bySlug[p.app] : undefined;
   return { name: a?.name ?? p.name, icon: p.icon ?? a?.icon, color: p.color ?? a?.color ?? "#3DDC84", tagline: p.tagline ?? a?.tagline ?? a?.description, play: a?.play };
 };
-const slugify = (t) => t.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const slugify = (t) => t.toLowerCase().replace(/<[^>]+>/g, "").replace(/&#?\w+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 for (const p of policies) {
   let md = readFileSync(join(root, "policies", `${p.route}.md`), "utf8");
