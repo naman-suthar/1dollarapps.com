@@ -10,6 +10,11 @@
     "name": "AnyThing Launcher OS"
   },
   {
+    "route": "appndisk",
+    "app": "appcleaner",
+    "name": "AppNDisk"
+  },
+  {
     "route": "malistic",
     "app": null,
     "name": "Malistic Mini Launcher",
