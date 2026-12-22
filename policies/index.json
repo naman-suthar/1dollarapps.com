@@ -76,5 +76,10 @@
     "route": "material-launcher",
     "app": "materiallauncher",
     "name": "Material Launcher"
+  },
+  {
+    "route": "my-shortcuts",
+    "app": "shortcuts",
+    "name": "MY Shortcuts"
   }
 ]
