@@ -91,5 +91,10 @@
     "route": "pixelots",
     "app": "pupppy",
     "name": "Pixelots"
+  },
+  {
+    "route": "popnotch",
+    "app": "popnotch",
+    "name": "PopNotch"
   }
 ]
