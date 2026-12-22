@@ -101,5 +101,10 @@
     "route": "quickaccess",
     "app": "quickaccess",
     "name": "QuickAccess"
+  },
+  {
+    "route": "ulss",
+    "app": "power-lockscreen",
+    "name": "Ultimate Lock Screen Studio"
   }
 ]
