@@ -96,5 +96,10 @@
     "route": "popnotch",
     "app": "popnotch",
     "name": "PopNotch"
+  },
+  {
+    "route": "quickaccess",
+    "app": "quickaccess",
+    "name": "QuickAccess"
   }
 ]
