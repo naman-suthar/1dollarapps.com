@@ -60,6 +60,11 @@
     "name": "Holey Controls"
   },
   {
+    "route": "liquid-glass-launcher",
+    "app": "liquidglasslauncher",
+    "name": "Liquid Glass Launcher"
+  },
+  {
     "route": "malistic",
     "app": null,
     "name": "Malistic Mini Launcher",
