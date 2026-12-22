@@ -106,5 +106,10 @@
     "route": "ulss",
     "app": "power-lockscreen",
     "name": "Ultimate Lock Screen Studio"
+  },
+  {
+    "route": "volume-scroller",
+    "app": "volumescroller",
+    "name": "Volume Scroller"
   }
 ]
