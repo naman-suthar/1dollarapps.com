@@ -116,5 +116,10 @@
     "route": "wigl",
     "app": "wigl",
     "name": "Wigl"
+  },
+  {
+    "route": "zzzguard",
+    "app": "inactivelocker",
+    "name": "zzzGuard"
   }
 ]
