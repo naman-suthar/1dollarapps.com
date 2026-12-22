@@ -118,6 +118,11 @@
     "name": "Volume Scroller"
   },
   {
+    "route": "widget-chef",
+    "app": "widgetchef",
+    "name": "Widget Chef"
+  },
+  {
     "route": "wigl",
     "app": "wigl",
     "name": "Wigl"
