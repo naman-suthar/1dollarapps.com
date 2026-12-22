@@ -78,6 +78,11 @@
     "name": "Material Launcher"
   },
   {
+    "route": "my-live-wallpapers",
+    "app": "materialyoulivewallpapers",
+    "name": "MY Live Wallpapers"
+  },
+  {
     "route": "my-shortcuts",
     "app": "shortcuts",
     "name": "MY Shortcuts"
