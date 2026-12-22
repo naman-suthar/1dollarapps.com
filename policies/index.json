@@ -111,5 +111,10 @@
     "route": "volume-scroller",
     "app": "volumescroller",
     "name": "Volume Scroller"
+  },
+  {
+    "route": "wigl",
+    "app": "wigl",
+    "name": "Wigl"
   }
 ]
