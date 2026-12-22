@@ -103,6 +103,11 @@
     "name": "QuickAccess"
   },
   {
+    "route": "rockerz",
+    "app": "volumeslider",
+    "name": "Rockerz"
+  },
+  {
     "route": "ulss",
     "app": "power-lockscreen",
     "name": "Ultimate Lock Screen Studio"
