@@ -11,13 +11,29 @@ import { Sprite } from "./sprite";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+/* ------------------------------------------------------------------ holiday sale strip (hides itself after the sale) */
+const SALE_ENDS = new Date(2027, 0, 8); // the morning after 7 January 2027, local time
+function SaleBanner() {
+  if (Date.now() >= SALE_ENDS.getTime()) return null;
+  return (
+    <a href={DEV_PAGE} target="_blank" rel="noreferrer" className="holiday-strip flex items-center justify-center gap-x-3 gap-y-1 px-4 pt-2.5 text-center text-[13px] font-bold sm:text-sm">
+      <span className="pixel text-[15px] font-bold sm:text-[17px]">Happy Holiday Sale</span>
+      <span className="text-[#FFC94A]"><span className="sm:hidden">50–80% off · ends 7 Jan</span><span className="hidden sm:inline">50–80% off every paid app &amp; in-app purchase</span></span>
+      <span className="hidden rounded-[3px] bg-[#D62839] px-2 py-0.5 text-[12px] text-[#FFF4E0] shadow-[2px_2px_0_#8C1626] sm:inline">Ends 7 Jan</span>
+      <span aria-hidden className="hidden sm:inline">→</span>
+    </a>
+  );
+}
+
 /* ------------------------------------------------------------------ nav: liquid glass pill that tightens on scroll */
 export function Nav() {
   const { scrollY } = useScroll();
   const [solid, setSolid] = useState(false);
   useMotionValueEvent(scrollY, "change", (v) => setSolid(v > 40));
   return (
-    <motion.header className={cn("fixed inset-x-0 top-0 z-50 flex justify-center border-b px-6 transition-colors duration-500", solid ? "border-line bg-graphite" : "border-transparent bg-transparent")} initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}>
+    <motion.header className="fixed inset-x-0 top-0 z-50" initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}>
+      <SaleBanner />
+      <div className={cn("flex justify-center border-b px-6 transition-colors duration-500", solid ? "border-line bg-graphite" : "border-transparent bg-transparent")}>
       <nav className="flex w-full max-w-6xl items-center justify-between py-3.5">
         <a href="#top" className="flex items-center">
           <Wordmark className="text-[21px]" />
@@ -30,6 +46,7 @@ export function Nav() {
         </div>
         <a href={DEV_PAGE} target="_blank" rel="noreferrer" className="rounded-full bg-ink px-4 py-2 text-sm font-bold text-graphite transition hover:bg-accent-hi">All apps on Play</a>
       </nav>
+      </div>
     </motion.header>
   );
 }
