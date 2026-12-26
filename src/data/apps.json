@@ -180,6 +180,18 @@
   "category": "Tools"
  },
  {
+  "slug": "hometown",
+  "name": "Hometown",
+  "title": "Hometown: Pixel Live Wallpaper",
+  "tagline": "Pixel Live Wallpaper",
+  "description": "Living pixel art wallpaper: an endless Pixel world on your home and lock screen.",
+  "play": "https://play.google.com/store/apps/details?id=app.onedollar.pixelworlds",
+  "icon": "/icons/hometown.webp",
+  "color": "#F7AC45",
+  "priority": null,
+  "category": "Personalization"
+ },
+ {
   "slug": "liquidglasslauncher",
   "name": "Liquid Glass Launcher",
   "title": "Liquid Glass Launcher",
@@ -240,16 +252,16 @@
   "category": "Tools"
  },
  {
-  "slug": "volumeslider",
-  "name": "Rockerz",
-  "title": "Rockerz: Aesthetic Volume Bars",
-  "tagline": "Aesthetic Volume Bars",
-  "description": "Create Custom volume slider with 17 aesthetic styles, your photos and colours.",
-  "play": "https://play.google.com/store/apps/details?id=app.onedollar.rockerz",
-  "icon": "/icons/volumeslider.webp",
-  "color": "#17D2ED",
+  "slug": "sensorlights",
+  "name": "Sensor Lights",
+  "title": "Sensor Lights: Privacy Dots",
+  "tagline": "Privacy Dots",
+  "description": "A traffic light on your screen that shows when camera, mic or GPS is in use.",
+  "play": "https://play.google.com/store/apps/details?id=app.onedollar.sensorlights",
+  "icon": "/icons/sensorlights.webp",
+  "color": "#FFB01F",
   "priority": null,
-  "category": "Personalization"
+  "category": "Tools"
  },
  {
   "slug": "power-lockscreen",
@@ -260,6 +272,18 @@
   "play": "https://play.google.com/store/apps/details?id=app.onedollar.ulsspowerlockscreen",
   "icon": "/icons/power-lockscreen.webp",
   "color": "#FDAE17",
+  "priority": null,
+  "category": "Personalization"
+ },
+ {
+  "slug": "volumeslider",
+  "name": "Volume Rockerz",
+  "title": "Volume Rockerz: Aesthetic Bars",
+  "tagline": "Aesthetic Bars",
+  "description": "Create Custom volume slider with 17 aesthetic styles, your photos and colours.",
+  "play": "https://play.google.com/store/apps/details?id=app.onedollar.rockerz",
+  "icon": "/icons/volumeslider.webp",
+  "color": "#17D2ED",
   "priority": null,
   "category": "Personalization"
  },
